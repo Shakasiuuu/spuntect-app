@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 const INITIAL_LOGS = [
   {
@@ -11,11 +11,11 @@ const INITIAL_LOGS = [
     pulih: '18 mnt',
     baseline: '6.80',
     kurva: [
-      { label: 'Awal', ph: 6.8 },
-      { label: '0 mnt', ph: 5.1 },
-      { label: '5 mnt', ph: 5.4 },
-      { label: '15 mnt', ph: 6.1 },
-      { label: '30 mnt', ph: 6.7 }
+      { label: 'Awal', ph: 6.8, ket: 'Saliva normal sebelum makan' },
+      { label: '0 mnt', ph: 5.1, ket: 'Paparan asam terdeteksi (di bawah pH 5.5)' },
+      { label: '5 mnt', ph: 5.4, ket: 'Fase penyangga saliva mulai bekerja' },
+      { label: '15 mnt', ph: 6.1, ket: 'pH kembali ke zona aman email gigi' },
+      { label: '30 mnt', ph: 6.7, ket: 'Pemulihan optimal tercapai' }
     ]
   },
   {
@@ -28,11 +28,11 @@ const INITIAL_LOGS = [
     pulih: '8 mnt',
     baseline: '6.85',
     kurva: [
-      { label: 'Awal', ph: 6.85 },
-      { label: '0 mnt', ph: 6.4 },
-      { label: '5 mnt', ph: 6.6 },
-      { label: '15 mnt', ph: 6.8 },
-      { label: '30 mnt', ph: 6.85 }
+      { label: 'Awal', ph: 6.85, ket: 'Saliva normal sebelum makan' },
+      { label: '0 mnt', ph: 6.4, ket: 'Asupan netral, aman bagi email gigi' },
+      { label: '5 mnt', ph: 6.6, ket: 'Stabilitas pH terjaga baik' },
+      { label: '15 mnt', ph: 6.8, ket: 'Kembali mendekati baseline awal' },
+      { label: '30 mnt', ph: 6.85, ket: 'Kondisi rongga mulut optimal' }
     ]
   },
   {
@@ -45,11 +45,11 @@ const INITIAL_LOGS = [
     pulih: '28 mnt',
     baseline: '6.75',
     kurva: [
-      { label: 'Awal', ph: 6.75 },
-      { label: '0 mnt', ph: 3.4 },
-      { label: '5 mnt', ph: 4.3 },
-      { label: '15 mnt', ph: 5.2 },
-      { label: '30 mnt', ph: 6.5 }
+      { label: 'Awal', ph: 6.75, ket: 'Saliva normal sebelum makan' },
+      { label: '0 mnt', ph: 3.4, ket: 'Keasaman tinggi terdeteksi di cekungan' },
+      { label: '5 mnt', ph: 4.3, ket: 'Masih dalam zona demineralisasi' },
+      { label: '15 mnt', ph: 5.2, ket: 'Mendekati batas aman setelah berkumur' },
+      { label: '30 mnt', ph: 6.5, ket: 'pH pulih ke zona aman' }
     ]
   }
 ];
@@ -59,15 +59,42 @@ const INITIAL_CONTACTS = [
   { id: 2, nama: 'Budi Santoso', hubungan: 'Pasangan' }
 ];
 
-const TREND_DATA = [
-  { day: 'H-6', score: 58 },
-  { day: 'H-5', score: 53 },
-  { day: 'H-4', score: 64 },
-  { day: 'H-3', score: 49 },
-  { day: 'H-2', score: 71 },
-  { day: 'H-1', score: 83 },
-  { day: 'Hari ini', score: 74 }
-];
+const TREND_DATASETS = {
+  '7H': [
+    { day: 'H-6', date: '28 Nov', score: 58, avgPh: '4.8', sessions: 3 },
+    { day: 'H-5', date: '29 Nov', score: 53, avgPh: '4.6', sessions: 4 },
+    { day: 'H-4', date: '30 Nov', score: 64, avgPh: '5.1', sessions: 3 },
+    { day: 'H-3', date: '01 Des', score: 49, avgPh: '4.4', sessions: 4 },
+    { day: 'H-2', date: '02 Des', score: 71, avgPh: '5.4', sessions: 3 },
+    { day: 'H-1', date: '03 Des', score: 83, avgPh: '6.1', sessions: 2 },
+    { day: 'Hari ini', date: '04 Des', score: 74, avgPh: '5.1', sessions: 3 }
+  ],
+  '14H': [
+    { day: 'H-13', date: '21 Nov', score: 60, avgPh: '4.9', sessions: 3 },
+    { day: 'H-11', date: '23 Nov', score: 65, avgPh: '5.2', sessions: 3 },
+    { day: 'H-9', date: '25 Nov', score: 62, avgPh: '5.0', sessions: 4 },
+    { day: 'H-7', date: '27 Nov', score: 69, avgPh: '5.4', sessions: 3 },
+    { day: 'H-5', date: '29 Nov', score: 53, avgPh: '4.6', sessions: 4 },
+    { day: 'H-3', date: '01 Des', score: 49, avgPh: '4.4', sessions: 4 },
+    { day: 'H-1', date: '03 Des', score: 83, avgPh: '6.1', sessions: 2 },
+    { day: 'Hari ini', date: '04 Des', score: 74, avgPh: '5.1', sessions: 3 }
+  ],
+  '30H': [
+    { day: 'Mg 1', date: '05–11 Nov', score: 56, avgPh: '4.7', sessions: 21 },
+    { day: 'Mg 2', date: '12–18 Nov', score: 63, avgPh: '5.1', sessions: 19 },
+    { day: 'Mg 3', date: '19–25 Nov', score: 68, avgPh: '5.3', sessions: 20 },
+    { day: 'Mg 4', date: '26 Nov–02 Des', score: 72, avgPh: '5.6', sessions: 18 },
+    { day: 'Saat Ini', date: '03–04 Des', score: 78, avgPh: '5.8', sessions: 5 }
+  ]
+};
+
+function getRealtimeGreeting() {
+  const hour = new Date().getHours();
+  if (hour >= 4 && hour < 11) return 'Selamat pagi';
+  if (hour >= 11 && hour < 15) return 'Selamat siang';
+  if (hour >= 15 && hour < 18) return 'Selamat sore';
+  return 'Selamat malam';
+}
 
 function SpuntectLogoMark({ className = 'w-7 h-7' }) {
   return (
@@ -112,10 +139,221 @@ function ToothSensorIllustration() {
   );
 }
 
+function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
+  const effectiveSafe = isPreviewSafe !== null ? isPreviewSafe : score >= 75;
+  const displayScore = isPreviewSafe !== null ? (isPreviewSafe ? 88 : 74) : score;
+  const displayPh = isPreviewSafe !== null ? (isPreviewSafe ? '6.6' : '5.1') : phValue;
+
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const progress = Math.min(Math.max(displayScore, 0), 100);
+  const strokeDashoffset = circumference - (progress / 100) * circumference;
+
+  return (
+    <div
+      onClick={onTogglePreview}
+      title="Ketuk untuk simulasi tameng pelindung pH Aman vs Waspada"
+      className={`rounded-2xl p-3.5 border transition-all duration-500 cursor-pointer select-none relative overflow-hidden ${
+        effectiveSafe
+          ? 'bg-gradient-to-br from-emerald-50/90 via-teal-50/70 to-white border-teal-200/90 shadow-sm'
+          : 'bg-gradient-to-br from-amber-50/90 via-orange-50/60 to-white border-amber-200/90 shadow-sm'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        {/* Left: 3D Radial Gauge + Glossy 3D Tooth Shield */}
+        <div className="relative w-28 h-28 flex items-center justify-center flex-shrink-0">
+          {/* Outer 3D Ambient Glow */}
+          <div
+            className={`absolute inset-2 rounded-full blur-md transition-colors duration-500 ${
+              effectiveSafe ? 'bg-teal-400/30' : 'bg-amber-400/35'
+            }`}
+          />
+
+          <svg viewBox="0 0 112 112" className="w-28 h-28 relative z-10 overflow-visible">
+            <defs>
+              {/* 3D Gauge Ring Gradient */}
+              <linearGradient id="shieldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={effectiveSafe ? '#2DD4BF' : '#FBBF24'} />
+                <stop offset="55%" stopColor={effectiveSafe ? '#0D9488' : '#F59E0B'} />
+                <stop offset="100%" stopColor={effectiveSafe ? '#0F766E' : '#D97706'} />
+              </linearGradient>
+
+              {/* 3D Protective Dome Shield Gradient */}
+              <radialGradient id="domeShieldGrad" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+                <stop offset="45%" stopColor={effectiveSafe ? '#99F6E4' : '#FDE68A'} stopOpacity="0.55" />
+                <stop offset="100%" stopColor={effectiveSafe ? '#0D9488' : '#D97706'} stopOpacity="0.35" />
+              </radialGradient>
+
+              {/* 3D Glossy Tooth Enamel Gradient */}
+              <linearGradient id="tooth3DGrad" x1="20%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="65%" stopColor="#F1F5F9" />
+                <stop offset="100%" stopColor="#CBD5E1" />
+              </linearGradient>
+
+              <filter id="soft3DShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow
+                  dx="0"
+                  dy="4"
+                  stdDeviation="3"
+                  floodColor={effectiveSafe ? '#0F766E' : '#B45309'}
+                  floodOpacity="0.28"
+                />
+              </filter>
+            </defs>
+
+            {/* Track Circle */}
+            <circle
+              cx="56"
+              cy="56"
+              r={radius}
+              fill="url(#domeShieldGrad)"
+              stroke={effectiveSafe ? '#CCFBF1' : '#FEF3C7'}
+              strokeWidth="8"
+            />
+
+            {/* 3D Progress Ring */}
+            <circle
+              cx="56"
+              cy="56"
+              r={radius}
+              fill="none"
+              stroke="url(#shieldRingGrad)"
+              strokeWidth="8.5"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              transform="rotate(-90 56 56)"
+              style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1)' }}
+            />
+
+            {/* 3D Protective Shield Aura Ring */}
+            <circle
+              cx="56"
+              cy="56"
+              r="34"
+              fill="none"
+              stroke={effectiveSafe ? '#14B8A6' : '#F59E0B'}
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+              opacity="0.7"
+            />
+
+            {/* 3D Glossy Tooth Sculpture */}
+            <g filter="url(#soft3DShadow)">
+              <path
+                d="M41 36C33.5 36 30 42.5 31 50.5C32 58 35 63.5 36.8 71C38.2 77 40.5 80.5 44 80.5C47.5 80.5 49.5 74 51.2 67.5C52.6 62.5 54 61 56 61C58 61 59.4 62.5 60.8 67.5C62.5 74 64.5 80.5 68 80.5C71.5 80.5 73.8 77 75.2 71C77 63.5 80 58 81 50.5C82 42.5 78.5 36 71 36C65.5 36 60.8 39 56 39C51.2 39 46.5 36 41 36Z"
+                fill="url(#tooth3DGrad)"
+                stroke={effectiveSafe ? '#0F766E' : '#B45309'}
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              {/* 3D Specular Highlight on Tooth */}
+              <path
+                d="M36.5 43C36 46 36.5 49.5 37.5 52"
+                stroke="#FFFFFF"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                opacity="0.95"
+              />
+              {/* Cute Friendly Eyes & Smile */}
+              <circle cx="49.5" cy="49" r="1.6" fill="#0F2942" />
+              <circle cx="62.5" cy="49" r="1.6" fill="#0F2942" />
+              <path
+                d="M52.5 53.5C54 55.2 58 55.2 59.5 53.5"
+                stroke={effectiveSafe ? '#0D9488' : '#D97706'}
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </g>
+
+            {/* Floating 3D Shield Badge on Bottom Right of Gauge */}
+            <g transform="translate(74, 72)">
+              <circle
+                cx="13"
+                cy="13"
+                r="13"
+                fill={effectiveSafe ? '#0D9488' : '#F59E0B'}
+                stroke="#FFFFFF"
+                strokeWidth="2.5"
+              />
+              {effectiveSafe ? (
+                <path
+                  d="M8.5 13.2L11.5 16.2L17.8 9.8"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ) : (
+                <path
+                  d="M13 8.2V13.8M13 17.2H13.01"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              )}
+            </g>
+          </svg>
+        </div>
+
+        {/* Right: Instant Visual Readout */}
+        <div className="flex-1 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+              TAMENG PROTEKSI ORAL
+            </span>
+            <span
+              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                effectiveSafe
+                  ? 'bg-teal-600 text-white'
+                  : 'bg-amber-500 text-white'
+              }`}
+            >
+              {effectiveSafe ? 'ZONA AMAN' : 'WASPADA ASAM'}
+            </span>
+          </div>
+
+          <div className="flex items-baseline gap-2">
+            <span
+              className={`text-3xl font-extrabold tracking-tight ${
+                effectiveSafe ? 'text-teal-700' : 'text-amber-600'
+              }`}
+            >
+              {displayScore}
+              <span className="text-xs font-bold text-slate-400">/100</span>
+            </span>
+            <span className="text-xs font-extrabold text-[#0F2942] bg-white/90 border border-slate-200 px-2 py-0.5 rounded-lg">
+              pH {displayPh}
+            </span>
+          </div>
+
+          <p className="text-[11px] text-slate-600 leading-snug">
+            {effectiveSafe
+              ? 'Lapisan pelindung email optimal. pH rongga mulut berada pada rentang netral.'
+              : 'Tameng pelindung melemah sementara akibat paparan asam di bawah pH 5.5.'}
+          </p>
+
+          <p className="text-[10px] font-semibold text-teal-700/80 pt-0.5">
+            Ketuk visual 3D untuk pratinjau kondisi tameng
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('beranda');
   const [customLogo, setCustomLogo] = useState(null);
   const logoInputRef = useRef(null);
+
+  // Real-time Greeting State
+  const [greeting, setGreeting] = useState(getRealtimeGreeting());
+
+  // 3D Hero Shield Preview State (null = auto from latest log, true = Safe preview, false = Warning preview)
+  const [heroShieldPreview, setHeroShieldPreview] = useState(null);
 
   // Profil & User State
   const [userName, setUserName] = useState('Ahmad');
@@ -124,13 +362,18 @@ export default function App() {
   const photoInputRef = useRef(null);
   const [saveToast, setSaveToast] = useState('');
 
-  // Logs State
+  // Logs & Interactive Recovery Curve Modal State
   const [logs, setLogs] = useState(INITIAL_LOGS);
   const [selectedLogModal, setSelectedLogModal] = useState(null);
+  const [activeCurvePointIdx, setActiveCurvePointIdx] = useState(1);
 
   // Sesi Live Automated Sensor State
   const [livePhase, setLivePhase] = useState('detected'); // 'waiting' | 'detected'
   const [sensorCalibrationMsg, setSensorCalibrationMsg] = useState('');
+
+  // Tren - Interactive Range & Point Selection State
+  const [trendRange, setTrendRange] = useState('7H'); // '7H' | '14H' | '30H'
+  const [selectedTrendIdx, setSelectedTrendIdx] = useState(6);
 
   // Tren - Misi Perlindungan Gigi State
   const [missions, setMissions] = useState([
@@ -157,7 +400,7 @@ export default function App() {
   const [newContactName, setNewContactName] = useState('');
   const [newContactRelation, setNewContactRelation] = useState('');
 
-  // Profil - Smart Reminders Toggles
+  // Profil - Smart Notifications Toggles
   const [reminders, setReminders] = useState({
     acidAlert: true,
     rinseReminder: true,
@@ -166,6 +409,31 @@ export default function App() {
 
   // Profil - Delete Confirmation Modal
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGreeting(getRealtimeGreeting());
+    }, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentTrendPoints = TREND_DATASETS[trendRange] || TREND_DATASETS['7H'];
+  const safeSelectedTrendIdx =
+    selectedTrendIdx < currentTrendPoints.length
+      ? selectedTrendIdx
+      : currentTrendPoints.length - 1;
+  const activeTrendPoint = currentTrendPoints[safeSelectedTrendIdx];
+
+  const handleSelectTrendRange = (rangeKey) => {
+    setTrendRange(rangeKey);
+    const nextArr = TREND_DATASETS[rangeKey];
+    setSelectedTrendIdx(nextArr.length - 1);
+  };
+
+  const openLogCurveModal = (item) => {
+    setSelectedLogModal(item);
+    setActiveCurvePointIdx(1); // Highlight peak exposure point by default
+  };
 
   const triggerToast = (msg) => {
     setSaveToast(msg);
@@ -257,6 +525,9 @@ export default function App() {
   const remainingMissionsCount = missions.length - completedMissionsCount;
   const weeklyDaysCompleted = completedMissionsCount === 3 ? 5 : 4;
 
+  const latestScore = logs.length > 0 ? logs[0].skor : 74;
+  const latestPh = logs.length > 0 ? logs[0].phTerdeteksi : '5.1';
+
   return (
     <div className="max-w-md mx-auto min-h-screen bg-[#F4F7F7] text-slate-800 flex flex-col justify-between shadow-xl relative overflow-x-hidden pb-24">
       {/* Toast Notification */}
@@ -315,32 +586,31 @@ export default function App() {
         {/* ==================== TAB 1: BERANDA ==================== */}
         {activeTab === 'beranda' && (
           <>
-            {/* Ringkasan Kesehatan Oral Card */}
+            {/* Ringkasan Kesehatan Oral Card + 3D Data Hero */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-[10px] font-bold tracking-wider uppercase text-teal-700">
-                    RINGKASAN KESEHATAN ORAL
-                  </p>
-                  <h1 className="text-[20px] font-extrabold text-[#0F2942] mt-0.5 leading-snug">
-                    Selamat malam, {userName}.
-                  </h1>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {logs.length} sesi konsumsi tercatat • Pemantauan otomatis aktif
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-[10px] font-bold tracking-wider uppercase text-slate-400">
-                    SKOR TERAKHIR
-                  </p>
-                  <div className="flex items-baseline justify-end gap-0.5 mt-0.5">
-                    <span className="text-2xl font-extrabold text-amber-500">
-                      {logs.length > 0 ? logs[0].skor : '--'}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-400">/100</span>
-                  </div>
-                </div>
+              <div>
+                <p className="text-[10px] font-bold tracking-wider uppercase text-teal-700">
+                  RINGKASAN KESEHATAN ORAL
+                </p>
+                <h1 className="text-[20px] font-extrabold text-[#0F2942] mt-0.5 leading-snug">
+                  {greeting}, {userName}.
+                </h1>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {logs.length} sesi konsumsi tercatat • Pemantauan otomatis aktif
+                </p>
               </div>
+
+              {/* 3D Data Hero: Visualisasi Interaktif Tameng pH Rongga Mulut */}
+              <OralShieldHero3D
+                score={latestScore}
+                phValue={latestPh}
+                isPreviewSafe={heroShieldPreview}
+                onTogglePreview={() =>
+                  setHeroShieldPreview((prev) =>
+                    prev === null ? true : prev === true ? false : null
+                  )
+                }
+              />
 
               {/* Kartu Status Sesi Terakhir */}
               <div className="bg-gradient-to-br from-amber-50 via-amber-50/90 to-orange-50/60 border border-amber-200/90 rounded-xl p-3.5 relative overflow-hidden">
@@ -373,8 +643,8 @@ export default function App() {
                 <h2 className="text-[11px] font-bold tracking-wider uppercase text-slate-500">
                   LOG PAPARAN DIETARI (HARI INI & KEMARIN)
                 </h2>
-                <span className="text-[11px] font-medium text-slate-400">
-                  Ketuk kartu untuk kurva
+                <span className="text-[11px] font-medium text-teal-700">
+                  Ketuk kartu untuk grafik
                 </span>
               </div>
 
@@ -392,7 +662,7 @@ export default function App() {
                     return (
                       <div
                         key={item.id}
-                        onClick={() => setSelectedLogModal(item)}
+                        onClick={() => openLogCurveModal(item)}
                         className="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/70 flex items-center justify-between gap-3 cursor-pointer hover:border-teal-300 transition-all active:scale-[0.99]"
                       >
                         <div className="flex items-center gap-3">
@@ -631,7 +901,6 @@ export default function App() {
                     </span>
                   </div>
 
-                  {/* Mini Recovery Curve Visual */}
                   <div className="grid grid-cols-4 gap-1.5 pt-1">
                     {[
                       { time: '0 mnt', ph: livePhase === 'detected' ? '5.1' : '--', status: 'warn' },
@@ -725,57 +994,124 @@ export default function App() {
                   <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
                   <polyline points="17 6 23 6 23 12" />
                 </svg>
-                <span>EVALUASI POLA PAPARAN MINGGUAN</span>
+                <span>EVALUASI POLA PAPARAN BERKALA</span>
               </div>
               <p className="text-xs text-amber-950/90 leading-relaxed">
-                Skor perlindungan gigi membaik <strong className="font-bold">+25 poin</strong> dibanding 3 hari lalu. Pertahankan kebiasaan berkumur air putih setelah konsumsi minuman asam.
+                Skor perlindungan gigi membaik <strong className="font-bold">+25 poin</strong> dibanding 3 hari lalu. Pertahankan kebiasaan berkumur air putih setelah konsumsi makanan atau minuman asam.
               </p>
             </section>
 
-            {/* Tren Skor Perlindungan (7 Hari) */}
+            {/* Tren Skor Perlindungan (Interaktif & Multi-Rentang Waktu) */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
-                  TREN SKOR PERLINDUNGAN (7 HARI)
-                </h2>
-                <span className="text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200 px-2.5 py-0.5 rounded-full">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
+                    TREN SKOR PERLINDUNGAN
+                  </h2>
+                  <p className="text-[10px] text-slate-400 mt-0.5">
+                    Ketuk titik pada grafik untuk detail harian
+                  </p>
+                </div>
+                <span className="text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200 px-2.5 py-0.5 rounded-full flex-shrink-0">
                   Target Aman ≥ 75
                 </span>
               </div>
 
-              {/* SVG Line Chart */}
-              <div className="pt-2">
-                <svg viewBox="0 0 320 140" className="w-full h-36 overflow-visible">
-                  <line x1="28" y1="20" x2="305" y2="20" stroke="#E2E8F0" strokeWidth="1" />
-                  <line x1="28" y1="60" x2="305" y2="60" stroke="#E2E8F0" strokeWidth="1" />
-                  <line x1="28" y1="100" x2="305" y2="100" stroke="#E2E8F0" strokeWidth="1" />
+              {/* Filter Rentang Waktu: 7 Hari, 14 Hari, 30 Hari */}
+              <div className="flex items-center justify-between bg-slate-100 p-1 rounded-xl">
+                {[
+                  { id: '7H', label: '7 Hari' },
+                  { id: '14H', label: '14 Hari' },
+                  { id: '30H', label: '30 Hari' }
+                ].map((tab) => {
+                  const active = trendRange === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => handleSelectTrendRange(tab.id)}
+                      className={`flex-1 py-1.5 text-[11px] font-bold rounded-lg transition-all ${
+                        active
+                          ? 'bg-white text-[#0D9488] shadow-xs'
+                          : 'text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
 
+              {/* Interactive SVG Area + Line Chart */}
+              <div className="pt-2">
+                <svg viewBox="0 0 320 150" className="w-full h-40 overflow-visible">
+                  <defs>
+                    <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0D9488" stopOpacity="0.24" />
+                      <stop offset="100%" stopColor="#0D9488" stopOpacity="0.0" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Horizontal Grid Lines */}
+                  <line x1="28" y1="22" x2="305" y2="22" stroke="#E2E8F0" strokeWidth="1" />
+                  <line x1="28" y1="62" x2="305" y2="62" stroke="#E2E8F0" strokeWidth="1" />
+                  <line x1="28" y1="102" x2="305" y2="102" stroke="#E2E8F0" strokeWidth="1" />
+
+                  {/* Target Aman Line at 75 */}
                   <line
                     x1="28"
-                    y1="30"
+                    y1="32"
                     x2="305"
-                    y2="30"
+                    y2="32"
                     stroke="#F43F5E"
                     strokeWidth="1.5"
                     strokeDasharray="4 4"
                   />
 
-                  <text x="18" y="24" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">80</text>
-                  <text x="18" y="64" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">60</text>
-                  <text x="18" y="104" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">40</text>
+                  {/* Y-Axis Labels */}
+                  <text x="18" y="26" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">80</text>
+                  <text x="18" y="66" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">60</text>
+                  <text x="18" y="106" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">40</text>
 
                   {(() => {
-                    const points = TREND_DATA.map((d, i) => {
-                      const x = 35 + i * 44;
-                      const y = 100 - ((d.score - 40) / 40) * 80;
+                    const count = currentTrendPoints.length;
+                    const startX = 38;
+                    const endX = 296;
+                    const stepX = count > 1 ? (endX - startX) / (count - 1) : 0;
+
+                    const points = currentTrendPoints.map((d, i) => {
+                      const x = startX + i * stepX;
+                      const clampedScore = Math.max(40, Math.min(90, d.score));
+                      const y = 102 - ((clampedScore - 40) / 40) * 80;
                       return { x, y, ...d };
                     });
+
                     const pathD = points
                       .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`)
                       .join(' ');
+                    const areaD = `${pathD} L ${points[points.length - 1].x} 102 L ${points[0].x} 102 Z`;
+
+                    const activePt = points[safeSelectedTrendIdx];
 
                     return (
                       <>
+                        {/* Soft Gradient Area Under Curve */}
+                        <path d={areaD} fill="url(#trendAreaGrad)" />
+
+                        {/* Vertical Guide Line for Selected Point */}
+                        {activePt && (
+                          <line
+                            x1={activePt.x}
+                            y1={activePt.y}
+                            x2={activePt.x}
+                            y2="106"
+                            stroke="#0D9488"
+                            strokeWidth="1.5"
+                            strokeDasharray="2 2"
+                          />
+                        )}
+
+                        {/* Smooth Connecting Line */}
                         <path
                           d={pathD}
                           fill="none"
@@ -784,26 +1120,71 @@ export default function App() {
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
+
+                        {/* Interactive Clickable Points */}
                         {points.map((p, idx) => {
+                          const isSelected = idx === safeSelectedTrendIdx;
                           const dotColor =
                             p.score >= 75 ? '#0D9488' : p.score >= 60 ? '#D97706' : '#E11D48';
                           return (
-                            <g key={idx}>
+                            <g
+                              key={idx}
+                              onClick={() => setSelectedTrendIdx(idx)}
+                              className="cursor-pointer"
+                            >
+                              {/* Invisible larger tap target */}
+                              <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
+
+                              {isSelected && (
+                                <circle
+                                  cx={p.x}
+                                  cy={p.y}
+                                  r="10"
+                                  fill={dotColor}
+                                  fillOpacity="0.2"
+                                />
+                              )}
+
                               <circle
                                 cx={p.x}
                                 cy={p.y}
-                                r={idx === points.length - 1 ? 5.5 : 4.5}
+                                r={isSelected ? 6.5 : 4.5}
                                 fill={dotColor}
                                 stroke="#FFFFFF"
-                                strokeWidth="2"
+                                strokeWidth="2.2"
                               />
+
+                              {/* Score pill floating above selected point */}
+                              {isSelected && (
+                                <g transform={`translate(${p.x}, ${Math.max(12, p.y - 14)})`}>
+                                  <rect
+                                    x="-15"
+                                    y="-10"
+                                    width="30"
+                                    height="15"
+                                    rx="5"
+                                    fill="#0F2942"
+                                  />
+                                  <text
+                                    x="0"
+                                    y="0.5"
+                                    textAnchor="middle"
+                                    fontSize="9"
+                                    fill="#FFFFFF"
+                                    fontWeight="800"
+                                  >
+                                    {p.score}
+                                  </text>
+                                </g>
+                              )}
+
                               <text
                                 x={p.x}
-                                y="124"
+                                y="128"
                                 textAnchor="middle"
-                                fontSize="10"
-                                fill={idx === points.length - 1 ? '#0F2942' : '#64748B'}
-                                fontWeight={idx === points.length - 1 ? '800' : '600'}
+                                fontSize="9.5"
+                                fill={isSelected ? '#0D9488' : '#64748B'}
+                                fontWeight={isSelected ? '800' : '600'}
                               >
                                 {p.day}
                               </text>
@@ -816,15 +1197,49 @@ export default function App() {
                 </svg>
               </div>
 
-              <div className="bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-600">Hari ini</span>
-                <span className="text-xs font-extrabold text-amber-600">
-                  Skor 74/100 (Waspada)
-                </span>
-              </div>
+              {/* Interactive Selected Day Summary Box */}
+              {activeTrendPoint && (
+                <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-1.5 transition-all">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-xs font-extrabold text-[#0F2942]">
+                        {activeTrendPoint.day}
+                      </span>
+                      <span className="text-[11px] text-slate-400 ml-1.5">
+                        ({activeTrendPoint.date})
+                      </span>
+                    </div>
+                    <span
+                      className={`text-xs font-extrabold ${
+                        activeTrendPoint.score >= 75
+                          ? 'text-teal-700'
+                          : activeTrendPoint.score >= 60
+                          ? 'text-amber-600'
+                          : 'text-rose-600'
+                      }`}
+                    >
+                      Skor {activeTrendPoint.score}/100 (
+                      {activeTrendPoint.score >= 75
+                        ? 'Aman'
+                        : activeTrendPoint.score >= 60
+                        ? 'Waspada'
+                        : 'Perlu Jaga'}
+                      )
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-200/70">
+                    <span>
+                      Rata-rata pH Paparan: <strong className="text-slate-700">{activeTrendPoint.avgPh}</strong>
+                    </span>
+                    <span>
+                      Total Sesi: <strong className="text-slate-700">{activeTrendPoint.sessions}x</strong>
+                    </span>
+                  </div>
+                </div>
+              )}
             </section>
 
-            {/* MODUL BARU: MISI PERLINDUNGAN GIGI */}
+            {/* MODUL: MISI PERLINDUNGAN GIGI */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
@@ -1069,7 +1484,7 @@ export default function App() {
               )}
             </section>
 
-            {/* 3. Kartu PENGATURAN PENGINGAT PINTAR */}
+            {/* 3. Kartu PENGATURAN NOTIFIKASI */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
               <div className="flex items-center gap-1.5">
                 <svg className="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -1077,7 +1492,7 @@ export default function App() {
                   <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
-                  PENGATURAN PENGINGAT PINTAR
+                  PENGATURAN NOTIFIKASI
                 </h2>
               </div>
 
@@ -1300,29 +1715,30 @@ export default function App() {
         </div>
       </nav>
 
-      {/* MODAL: DETAIL KURVA LOG PAPARAN */}
+      {/* MODAL: INTERACTIVE GRAPH KURVA PEMULIHAN SALIVA */}
       {selectedLogModal && (
         <div
           onClick={() => setSelectedLogModal(null)}
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4"
+            className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4"
           >
+            {/* Modal Header */}
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
                   KURVA PEMULIHAN SALIVA
                 </span>
-                <h3 className="text-base font-extrabold text-[#0F2942]">
+                <h3 className="text-base font-extrabold text-[#0F2942] mt-0.5">
                   {selectedLogModal.kategori} • {selectedLogModal.waktu}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLogModal(null)}
-                className="text-slate-400 hover:text-slate-700 p-1"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-full hover:bg-slate-100"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -1331,20 +1747,27 @@ export default function App() {
               </button>
             </div>
 
+            {/* 3 Highlight Metrics */}
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-slate-50 rounded-xl p-2 border border-slate-200/70">
+              <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
                 <p className="text-[10px] text-slate-400 font-bold">pH Terdeteksi</p>
-                <p className="text-sm font-extrabold text-amber-600 mt-0.5">
+                <p
+                  className={`text-sm font-extrabold mt-0.5 ${
+                    parseFloat(selectedLogModal.phTerdeteksi) < 5.5
+                      ? 'text-amber-600'
+                      : 'text-teal-700'
+                  }`}
+                >
                   {selectedLogModal.phTerdeteksi}
                 </p>
               </div>
-              <div className="bg-slate-50 rounded-xl p-2 border border-slate-200/70">
+              <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
                 <p className="text-[10px] text-slate-400 font-bold">Durasi Pulih</p>
                 <p className="text-sm font-extrabold text-[#0F2942] mt-0.5">
                   {selectedLogModal.pulih}
                 </p>
               </div>
-              <div className="bg-teal-50 rounded-xl p-2 border border-teal-200/70">
+              <div className="bg-teal-50/80 rounded-xl p-2.5 border border-teal-200/80">
                 <p className="text-[10px] text-teal-700 font-bold">Skor Sesi</p>
                 <p className="text-sm font-extrabold text-teal-700 mt-0.5">
                   {selectedLogModal.skor}/100
@@ -1352,30 +1775,156 @@ export default function App() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-bold text-slate-500">
-                Perubahan pH Saliva (Sebelum hingga 30 Menit Pascakonsumsi)
-              </p>
-              <div className="grid grid-cols-5 gap-1.5">
-                {selectedLogModal.kurva.map((pt, i) => (
-                  <div key={i} className="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
-                    <p className="text-[9px] font-semibold text-slate-400">{pt.label}</p>
-                    <p
-                      className={`text-xs font-extrabold mt-0.5 ${
-                        pt.ph < 5.5 ? 'text-amber-600' : 'text-teal-700'
-                      }`}
-                    >
-                      {pt.ph}
+            {/* Interactive SVG Recovery Curve Chart */}
+            <div className="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-2">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-bold text-slate-600">
+                  Grafik Dinamika pH (Ketuk Titik)
+                </p>
+                <span className="text-[10px] font-bold text-rose-500">
+                  Batas Kritis pH 5.5
+                </span>
+              </div>
+
+              <svg viewBox="0 0 300 135" className="w-full h-36 overflow-visible">
+                <defs>
+                  <linearGradient id="recoveryCurveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#0D9488" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#0D9488" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+
+                {/* Horizontal Gridlines (pH 7.0, 5.5, 4.0) */}
+                <line x1="28" y1="20" x2="288" y2="20" stroke="#E2E8F0" strokeWidth="1" />
+                <line
+                  x1="28"
+                  y1="57.5"
+                  x2="288"
+                  y2="57.5"
+                  stroke="#F43F5E"
+                  strokeWidth="1.4"
+                  strokeDasharray="4 3"
+                />
+                <line x1="28" y1="95" x2="288" y2="95" stroke="#E2E8F0" strokeWidth="1" />
+
+                <text x="22" y="23" textAnchor="end" fontSize="9.5" fill="#94A3B8" fontWeight="700">7.0</text>
+                <text x="22" y="60.5" textAnchor="end" fontSize="9.5" fill="#F43F5E" fontWeight="700">5.5</text>
+                <text x="22" y="98" textAnchor="end" fontSize="9.5" fill="#94A3B8" fontWeight="700">4.0</text>
+
+                {(() => {
+                  const pts = selectedLogModal.kurva.map((item, idx) => {
+                    const x = 40 + idx * 60;
+                    const clampedPh = Math.max(3.2, Math.min(7.2, item.ph));
+                    // Map pH 4.0 -> y=95, pH 7.0 -> y=20 (25px per 1.0 pH)
+                    const y = 95 - (clampedPh - 4.0) * 25;
+                    return { x, y, ...item };
+                  });
+
+                  // Smooth cubic bezier path
+                  let smoothPath = `M ${pts[0].x} ${pts[0].y}`;
+                  for (let i = 0; i < pts.length - 1; i++) {
+                    const xc = (pts[i].x + pts[i + 1].x) / 2;
+                    smoothPath += ` C ${xc} ${pts[i].y}, ${xc} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+                  }
+                  const areaPath = `${smoothPath} L ${pts[pts.length - 1].x} 102 L ${pts[0].x} 102 Z`;
+
+                  return (
+                    <>
+                      <path d={areaPath} fill="url(#recoveryCurveFill)" />
+                      <path
+                        d={smoothPath}
+                        fill="none"
+                        stroke="#0D9488"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                      />
+
+                      {pts.map((pt, i) => {
+                        const isSelected = i === activeCurvePointIdx;
+                        const isAcidic = pt.ph < 5.5;
+                        const color = isAcidic ? '#D97706' : '#0D9488';
+
+                        return (
+                          <g
+                            key={i}
+                            onClick={() => setActiveCurvePointIdx(i)}
+                            className="cursor-pointer"
+                          >
+                            <circle cx={pt.x} cy={pt.y} r="14" fill="transparent" />
+                            {isSelected && (
+                              <circle
+                                cx={pt.x}
+                                cy={pt.y}
+                                r="10"
+                                fill={color}
+                                fillOpacity="0.22"
+                              />
+                            )}
+                            <circle
+                              cx={pt.x}
+                              cy={pt.y}
+                              r={isSelected ? 6 : 4.5}
+                              fill={color}
+                              stroke="#FFFFFF"
+                              strokeWidth="2"
+                            />
+                            <text
+                              x={pt.x}
+                              y={pt.y - 10}
+                              textAnchor="middle"
+                              fontSize="9.5"
+                              fill={isSelected ? '#0F2942' : color}
+                              fontWeight="800"
+                            >
+                              {pt.ph}
+                            </text>
+                            <text
+                              x={pt.x}
+                              y="122"
+                              textAnchor="middle"
+                              fontSize="9.5"
+                              fill={isSelected ? '#0D9488' : '#64748B'}
+                              fontWeight={isSelected ? '800' : '600'}
+                            >
+                              {pt.label}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </>
+                  );
+                })()}
+              </svg>
+
+              {/* Selected Point Explanation Card */}
+              {selectedLogModal.kurva[activeCurvePointIdx] && (
+                <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-extrabold text-[#0F2942]">
+                      Fase {selectedLogModal.kurva[activeCurvePointIdx].label} • pH{' '}
+                      {selectedLogModal.kurva[activeCurvePointIdx].ph}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {selectedLogModal.kurva[activeCurvePointIdx].ket}
                     </p>
                   </div>
-                ))}
-              </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
+                      selectedLogModal.kurva[activeCurvePointIdx].ph < 5.5
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-teal-100 text-teal-800'
+                    }`}
+                  >
+                    {selectedLogModal.kurva[activeCurvePointIdx].ph < 5.5 ? 'Asam' : 'Aman'}
+                  </span>
+                </div>
+              )}
             </div>
 
             <button
               type="button"
               onClick={() => setSelectedLogModal(null)}
-              className="w-full py-2.5 rounded-xl bg-[#0D9488] text-white font-bold text-xs"
+              className="w-full py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-xs transition-colors"
             >
               Tutup Ringkasan
             </button>
