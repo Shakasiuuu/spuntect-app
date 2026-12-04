@@ -31,7 +31,7 @@ const INITIAL_LOGS = [
       { label: 'Awal', ph: 6.85, ket: 'Saliva normal sebelum makan' },
       { label: '0 mnt', ph: 6.4, ket: 'Asupan netral, aman bagi email gigi' },
       { label: '5 mnt', ph: 6.6, ket: 'Stabilitas pH terjaga baik' },
-      { label: '15 mnt', ph: 6.8, ket: 'Kembali mendekati baseline awal' },
+      { label: '15 mnt', ph: 6.8, ket: 'Kembali mendekati pH dasar awal' },
       { label: '30 mnt', ph: 6.85, ket: 'Kondisi rongga mulut optimal' }
     ]
   },
@@ -160,9 +160,7 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        {/* Left: 3D Radial Gauge + Glossy 3D Tooth Shield */}
         <div className="relative w-28 h-28 flex items-center justify-center flex-shrink-0">
-          {/* Outer 3D Ambient Glow */}
           <div
             className={`absolute inset-2 rounded-full blur-md transition-colors duration-500 ${
               effectiveSafe ? 'bg-teal-400/30' : 'bg-amber-400/35'
@@ -171,21 +169,18 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
 
           <svg viewBox="0 0 112 112" className="w-28 h-28 relative z-10 overflow-visible">
             <defs>
-              {/* 3D Gauge Ring Gradient */}
               <linearGradient id="shieldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor={effectiveSafe ? '#2DD4BF' : '#FBBF24'} />
                 <stop offset="55%" stopColor={effectiveSafe ? '#0D9488' : '#F59E0B'} />
                 <stop offset="100%" stopColor={effectiveSafe ? '#0F766E' : '#D97706'} />
               </linearGradient>
 
-              {/* 3D Protective Dome Shield Gradient */}
               <radialGradient id="domeShieldGrad" cx="35%" cy="30%" r="65%">
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
                 <stop offset="45%" stopColor={effectiveSafe ? '#99F6E4' : '#FDE68A'} stopOpacity="0.55" />
                 <stop offset="100%" stopColor={effectiveSafe ? '#0D9488' : '#D97706'} stopOpacity="0.35" />
               </radialGradient>
 
-              {/* 3D Glossy Tooth Enamel Gradient */}
               <linearGradient id="tooth3DGrad" x1="20%" y1="10%" x2="85%" y2="90%">
                 <stop offset="0%" stopColor="#FFFFFF" />
                 <stop offset="65%" stopColor="#F1F5F9" />
@@ -203,7 +198,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
               </filter>
             </defs>
 
-            {/* Track Circle */}
             <circle
               cx="56"
               cy="56"
@@ -213,7 +207,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
               strokeWidth="8"
             />
 
-            {/* 3D Progress Ring */}
             <circle
               cx="56"
               cy="56"
@@ -228,7 +221,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
               style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1)' }}
             />
 
-            {/* 3D Protective Shield Aura Ring */}
             <circle
               cx="56"
               cy="56"
@@ -240,7 +232,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
               opacity="0.7"
             />
 
-            {/* 3D Glossy Tooth Sculpture */}
             <g filter="url(#soft3DShadow)">
               <path
                 d="M41 36C33.5 36 30 42.5 31 50.5C32 58 35 63.5 36.8 71C38.2 77 40.5 80.5 44 80.5C47.5 80.5 49.5 74 51.2 67.5C52.6 62.5 54 61 56 61C58 61 59.4 62.5 60.8 67.5C62.5 74 64.5 80.5 68 80.5C71.5 80.5 73.8 77 75.2 71C77 63.5 80 58 81 50.5C82 42.5 78.5 36 71 36C65.5 36 60.8 39 56 39C51.2 39 46.5 36 41 36Z"
@@ -249,7 +240,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
-              {/* 3D Specular Highlight on Tooth */}
               <path
                 d="M36.5 43C36 46 36.5 49.5 37.5 52"
                 stroke="#FFFFFF"
@@ -257,7 +247,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
                 strokeLinecap="round"
                 opacity="0.95"
               />
-              {/* Cute Friendly Eyes & Smile */}
               <circle cx="49.5" cy="49" r="1.6" fill="#0F2942" />
               <circle cx="62.5" cy="49" r="1.6" fill="#0F2942" />
               <path
@@ -268,7 +257,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
               />
             </g>
 
-            {/* Floating 3D Shield Badge on Bottom Right of Gauge */}
             <g transform="translate(74, 72)">
               <circle
                 cx="13"
@@ -298,7 +286,6 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
           </svg>
         </div>
 
-        {/* Right: Instant Visual Readout */}
         <div className="flex-1 space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
@@ -306,9 +293,7 @@ function OralShieldHero3D({ score, phValue, isPreviewSafe, onTogglePreview }) {
             </span>
             <span
               className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                effectiveSafe
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-amber-500 text-white'
+                effectiveSafe ? 'bg-teal-600 text-white' : 'bg-amber-500 text-white'
               }`}
             >
               {effectiveSafe ? 'ZONA AMAN' : 'WASPADA ASAM'}
@@ -349,33 +334,25 @@ export default function App() {
   const [customLogo, setCustomLogo] = useState(null);
   const logoInputRef = useRef(null);
 
-  // Real-time Greeting State
   const [greeting, setGreeting] = useState(getRealtimeGreeting());
-
-  // 3D Hero Shield Preview State (null = auto from latest log, true = Safe preview, false = Warning preview)
   const [heroShieldPreview, setHeroShieldPreview] = useState(null);
 
-  // Profil & User State
   const [userName, setUserName] = useState('Ahmad');
   const [draftName, setDraftName] = useState('Ahmad');
   const [profilePhoto, setProfilePhoto] = useState(null);
   const photoInputRef = useRef(null);
   const [saveToast, setSaveToast] = useState('');
 
-  // Logs & Interactive Recovery Curve Modal State
   const [logs, setLogs] = useState(INITIAL_LOGS);
   const [selectedLogModal, setSelectedLogModal] = useState(null);
   const [activeCurvePointIdx, setActiveCurvePointIdx] = useState(1);
 
-  // Sesi Live Automated Sensor State
-  const [livePhase, setLivePhase] = useState('detected'); // 'waiting' | 'detected'
+  const [livePhase, setLivePhase] = useState('detected');
   const [sensorCalibrationMsg, setSensorCalibrationMsg] = useState('');
 
-  // Tren - Interactive Range & Point Selection State
-  const [trendRange, setTrendRange] = useState('7H'); // '7H' | '14H' | '30H'
+  const [trendRange, setTrendRange] = useState('7H');
   const [selectedTrendIdx, setSelectedTrendIdx] = useState(6);
 
-  // Tren - Misi Perlindungan Gigi State
   const [missions, setMissions] = useState([
     {
       id: 1,
@@ -394,20 +371,17 @@ export default function App() {
     }
   ]);
 
-  // Profil - Contacts State
   const [contacts, setContacts] = useState(INITIAL_CONTACTS);
   const [showAddContactModal, setShowAddContactModal] = useState(false);
   const [newContactName, setNewContactName] = useState('');
   const [newContactRelation, setNewContactRelation] = useState('');
 
-  // Profil - Smart Notifications Toggles
   const [reminders, setReminders] = useState({
     acidAlert: true,
     rinseReminder: true,
     weeklySummary: false
   });
 
-  // Profil - Delete Confirmation Modal
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   useEffect(() => {
@@ -432,7 +406,7 @@ export default function App() {
 
   const openLogCurveModal = (item) => {
     setSelectedLogModal(item);
-    setActiveCurvePointIdx(1); // Highlight peak exposure point by default
+    setActiveCurvePointIdx(1);
   };
 
   const triggerToast = (msg) => {
@@ -499,7 +473,7 @@ export default function App() {
   const handleTestSensor = () => {
     setSensorCalibrationMsg('Menguji elektroda & bilas kanal...');
     setTimeout(() => {
-      setSensorCalibrationMsg('Sensor Dual-AFE Terhubung & Bersih (100% Optimal)');
+      setSensorCalibrationMsg('Sensor Ganda Terhubung & Bersih (100% Optimal)');
       setTimeout(() => setSensorCalibrationMsg(''), 3500);
     }, 900);
   };
@@ -530,7 +504,7 @@ export default function App() {
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-[#F4F7F7] text-slate-800 flex flex-col justify-between shadow-xl relative overflow-x-hidden pb-24">
-      {/* Toast Notification */}
+      {/* Notifikasi Toast */}
       {saveToast && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#0F2942] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all">
           <span className="w-2 h-2 rounded-full bg-teal-400"></span>
@@ -538,7 +512,7 @@ export default function App() {
         </div>
       )}
 
-      {/* TOP HEADER */}
+      {/* HEADER ATAS */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
         <div
           onClick={() => logoInputRef.current && logoInputRef.current.click()}
@@ -567,7 +541,7 @@ export default function App() {
             <span className="font-extrabold text-[15px] tracking-tight text-[#0F2942] leading-none">
               SPUNTECT
             </span>
-            <span className="text-[9px] font-medium text-slate-400 tracking-wider mt-0.5">
+            <span className="text-[9px] font-medium text-slate-400 tracking-wider mt-0.5 italic">
               SMART ORAL MONITOR
             </span>
           </div>
@@ -577,16 +551,15 @@ export default function App() {
           <svg className="w-3.5 h-3.5 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5" />
           </svg>
-          <span>SPUNTECT BLE • 88%</span>
+          <span>TERHUBUNG • 88%</span>
         </div>
       </header>
 
-      {/* MAIN CONTENT AREA */}
+      {/* KONTEN UTAMA */}
       <main className="flex-1 px-4 pt-4 space-y-4">
         {/* ==================== TAB 1: BERANDA ==================== */}
         {activeTab === 'beranda' && (
           <>
-            {/* Ringkasan Kesehatan Oral Card + 3D Data Hero */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
               <div>
                 <p className="text-[10px] font-bold tracking-wider uppercase text-teal-700">
@@ -600,7 +573,6 @@ export default function App() {
                 </p>
               </div>
 
-              {/* 3D Data Hero: Visualisasi Interaktif Tameng pH Rongga Mulut */}
               <OralShieldHero3D
                 score={latestScore}
                 phValue={latestPh}
@@ -612,7 +584,6 @@ export default function App() {
                 }
               />
 
-              {/* Kartu Status Sesi Terakhir */}
               <div className="bg-gradient-to-br from-amber-50 via-amber-50/90 to-orange-50/60 border border-amber-200/90 rounded-xl p-3.5 relative overflow-hidden">
                 <div className="flex items-center justify-between mb-2">
                   <div className="inline-flex items-center gap-1.5 text-amber-800 font-bold text-[11px] tracking-wide uppercase">
@@ -637,11 +608,11 @@ export default function App() {
               </div>
             </section>
 
-            {/* Log Paparan Dietari */}
+            {/* LOG POLA MAKAN */}
             <section className="space-y-2.5">
               <div className="flex items-center justify-between px-0.5">
                 <h2 className="text-[11px] font-bold tracking-wider uppercase text-slate-500">
-                  LOG PAPARAN DIETARI (HARI INI & KEMARIN)
+                  LOG POLA MAKAN (HARI INI & KEMARIN)
                 </h2>
                 <span className="text-[11px] font-medium text-teal-700">
                   Ketuk kartu untuk grafik
@@ -715,7 +686,6 @@ export default function App() {
         {/* ==================== TAB 2: SESI LIVE ==================== */}
         {activeTab === 'live' && (
           <>
-            {/* Top Live Status Card */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
               <div className="flex items-start justify-between">
                 <div>
@@ -729,7 +699,7 @@ export default function App() {
                     Pemantauan Sesi Otomatis
                   </h1>
                   <p className="text-[11px] font-medium text-teal-700/80 mt-0.5">
-                    ESP32-C3 BLE Telemetry • Dual-Channel Isolated
+                    Telemetri <i className="italic">BLE</i> ESP32-C3 • <i className="italic">Dual-Sensor</i> Terisolasi
                   </p>
                 </div>
 
@@ -745,16 +715,22 @@ export default function App() {
                     onClick={() => setLivePhase(livePhase === 'detected' ? 'waiting' : 'detected')}
                     className="text-[10px] font-semibold text-teal-700 underline hover:text-teal-900"
                   >
-                    {livePhase === 'detected' ? 'Mode Stand-by' : 'Simulasi Deteksi'}
+                    {livePhase === 'detected' ? (
+                      <>
+                        Mode <i className="italic">Stand-by</i>
+                      </>
+                    ) : (
+                      'Simulasi Deteksi'
+                    )}
                   </button>
                 </div>
               </div>
 
-              {/* 3 Summary Metrics */}
+              {/* 3 Ringkasan Metrik */}
               <div className="grid grid-cols-3 gap-2.5">
                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    BASELINE SALIVA
+                    <i className="italic">BASELINE</i> SALIVA
                   </p>
                   <p className="text-lg font-extrabold text-[#0F2942] mt-1">
                     {livePhase === 'detected' ? '6.80' : '--'}
@@ -766,7 +742,7 @@ export default function App() {
 
                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                    PH MAKANAN
+                    pH MAKANAN
                   </p>
                   <p className={`text-lg font-extrabold mt-1 ${livePhase === 'detected' ? 'text-amber-600' : 'text-[#0F2942]'}`}>
                     {livePhase === 'detected' ? '5.1' : '--'}
@@ -808,7 +784,7 @@ export default function App() {
                     1
                   </span>
                   <span className="text-xs font-bold text-[#0F2942]">
-                    Before Eating — Baseline Saliva
+                    <i className="italic">Before Eating</i> — <i className="italic">Baseline</i> Saliva
                   </span>
                 </div>
 
@@ -832,25 +808,29 @@ export default function App() {
                     </div>
                   </div>
                   <span className="text-xs font-extrabold text-teal-700 bg-white px-2.5 py-1 rounded-lg border border-teal-200">
-                    {livePhase === 'detected' ? 'pH 6.80' : 'Standby'}
+                    {livePhase === 'detected' ? (
+                      'pH 6.80'
+                    ) : (
+                      <i className="italic">Standby</i>
+                    )}
                   </span>
                 </div>
               </div>
 
-              {/* Bagian 2: During Eating - Real-time Card Only */}
+              {/* Bagian 2: During Eating */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] font-bold flex items-center justify-center">
                     2
                   </span>
                   <span className="text-xs font-bold text-[#0F2942]">
-                    During Eating — Sensor Cekungan Sendok
+                    <i className="italic">During Eating</i> — Sensor Cekungan Sendok
                   </span>
                 </div>
 
                 <div className="bg-gradient-to-br from-slate-50 to-teal-50/40 border border-slate-200/90 rounded-2xl p-4 text-center space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    PEMBACAAN REAL-TIME ELEKTRODA CEKUNGAN ATAS
+                    PEMBACAAN <i className="italic">REAL-TIME</i> ELEKTRODA CEKUNGAN ATAS
                   </p>
 
                   <div className="flex items-center justify-center gap-3 py-1">
@@ -880,14 +860,14 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Bagian 3: After Eating - Analisis Kurva Pemulihan */}
+              {/* Bagian 3: After Eating */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] font-bold flex items-center justify-center">
                     3
                   </span>
                   <span className="text-xs font-bold text-[#0F2942]">
-                    After Eating — Respons Pemulihan Saliva
+                    <i className="italic">After Eating</i> — Respons Pemulihan Saliva
                   </span>
                 </div>
 
@@ -931,7 +911,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* Clean & Readable Live Sensor Activity Feed */}
+            {/* Aktivitas & Status Sensor Sendok */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -941,7 +921,7 @@ export default function App() {
                   </h3>
                 </div>
                 <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">
-                  Sinkron BLE
+                  Tersinkronisasi
                 </span>
               </div>
 
@@ -987,7 +967,6 @@ export default function App() {
         {/* ==================== TAB 3: TREN ==================== */}
         {activeTab === 'tren' && (
           <>
-            {/* Evaluasi Pola Paparan Mingguan */}
             <section className="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-4 space-y-1.5">
               <div className="flex items-center gap-1.5 text-amber-800 font-extrabold text-[11px] uppercase tracking-wider">
                 <svg className="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -1001,7 +980,6 @@ export default function App() {
               </p>
             </section>
 
-            {/* Tren Skor Perlindungan (Interaktif & Multi-Rentang Waktu) */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -1017,7 +995,6 @@ export default function App() {
                 </span>
               </div>
 
-              {/* Filter Rentang Waktu: 7 Hari, 14 Hari, 30 Hari */}
               <div className="flex items-center justify-between bg-slate-100 p-1 rounded-xl">
                 {[
                   { id: '7H', label: '7 Hari' },
@@ -1042,7 +1019,6 @@ export default function App() {
                 })}
               </div>
 
-              {/* Interactive SVG Area + Line Chart */}
               <div className="pt-2">
                 <svg viewBox="0 0 320 150" className="w-full h-40 overflow-visible">
                   <defs>
@@ -1052,12 +1028,10 @@ export default function App() {
                     </linearGradient>
                   </defs>
 
-                  {/* Horizontal Grid Lines */}
                   <line x1="28" y1="22" x2="305" y2="22" stroke="#E2E8F0" strokeWidth="1" />
                   <line x1="28" y1="62" x2="305" y2="62" stroke="#E2E8F0" strokeWidth="1" />
                   <line x1="28" y1="102" x2="305" y2="102" stroke="#E2E8F0" strokeWidth="1" />
 
-                  {/* Target Aman Line at 75 */}
                   <line
                     x1="28"
                     y1="32"
@@ -1068,7 +1042,6 @@ export default function App() {
                     strokeDasharray="4 4"
                   />
 
-                  {/* Y-Axis Labels */}
                   <text x="18" y="26" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">80</text>
                   <text x="18" y="66" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">60</text>
                   <text x="18" y="106" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600">40</text>
@@ -1095,10 +1068,8 @@ export default function App() {
 
                     return (
                       <>
-                        {/* Soft Gradient Area Under Curve */}
                         <path d={areaD} fill="url(#trendAreaGrad)" />
 
-                        {/* Vertical Guide Line for Selected Point */}
                         {activePt && (
                           <line
                             x1={activePt.x}
@@ -1111,7 +1082,6 @@ export default function App() {
                           />
                         )}
 
-                        {/* Smooth Connecting Line */}
                         <path
                           d={pathD}
                           fill="none"
@@ -1121,7 +1091,6 @@ export default function App() {
                           strokeLinejoin="round"
                         />
 
-                        {/* Interactive Clickable Points */}
                         {points.map((p, idx) => {
                           const isSelected = idx === safeSelectedTrendIdx;
                           const dotColor =
@@ -1132,7 +1101,6 @@ export default function App() {
                               onClick={() => setSelectedTrendIdx(idx)}
                               className="cursor-pointer"
                             >
-                              {/* Invisible larger tap target */}
                               <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
 
                               {isSelected && (
@@ -1154,7 +1122,6 @@ export default function App() {
                                 strokeWidth="2.2"
                               />
 
-                              {/* Score pill floating above selected point */}
                               {isSelected && (
                                 <g transform={`translate(${p.x}, ${Math.max(12, p.y - 14)})`}>
                                   <rect
@@ -1197,7 +1164,6 @@ export default function App() {
                 </svg>
               </div>
 
-              {/* Interactive Selected Day Summary Box */}
               {activeTrendPoint && (
                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-1.5 transition-all">
                   <div className="flex items-center justify-between">
@@ -1239,7 +1205,6 @@ export default function App() {
               )}
             </section>
 
-            {/* MODUL: MISI PERLINDUNGAN GIGI */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
@@ -1333,7 +1298,6 @@ export default function App() {
         {/* ==================== TAB 4: PROFIL ==================== */}
         {activeTab === 'profil' && (
           <>
-            {/* 1. Header Profil & Upload Foto */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-4">
               <div className="flex items-center gap-3.5">
                 <div className="relative flex-shrink-0">
@@ -1374,7 +1338,7 @@ export default function App() {
                     {userName}
                   </h1>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Profil Utama SPUNTECT • Tersimpan Offline
+                    Profil Utama SPUNTECT • Tersimpan Luring
                   </p>
                   <button
                     type="button"
@@ -1413,7 +1377,6 @@ export default function App() {
               </form>
             </section>
 
-            {/* 2. Kartu ORANG TERDEKAT & KELUARGA */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -1484,7 +1447,6 @@ export default function App() {
               )}
             </section>
 
-            {/* 3. Kartu PENGATURAN NOTIFIKASI */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
               <div className="flex items-center gap-1.5">
                 <svg className="w-4 h-4 text-[#0D9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -1583,7 +1545,6 @@ export default function App() {
               </div>
             </section>
 
-            {/* 4. Kartu STATUS PERANGKAT SENDOK */}
             <section className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2942]">
                 STATUS PERANGKAT SENDOK
@@ -1624,7 +1585,6 @@ export default function App() {
               </button>
             </section>
 
-            {/* 5. Kartu Paling Bawah PRIVASI & DATA */}
             <section className="space-y-2">
               <div className="flex items-center justify-between px-0.5">
                 <h2 className="text-sm font-extrabold text-[#0F2942]">Privasi & Data</h2>
@@ -1651,7 +1611,7 @@ export default function App() {
         )}
       </main>
 
-      {/* BOTTOM NAVIGATION (4 Outline Menu Icons) */}
+      {/* NAVIGASI BAWAH */}
       <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-4 py-2 z-30">
         <div className="grid grid-cols-4 gap-1">
           {[
@@ -1667,7 +1627,11 @@ export default function App() {
             },
             {
               id: 'live',
-              label: 'Sesi Live',
+              label: (
+                <>
+                  Sesi <i className="italic">Live</i>
+                </>
+              ),
               icon: (
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
@@ -1703,190 +1667,108 @@ export default function App() {
                 onClick={() => setActiveTab(nav.id)}
                 className={`flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors ${
                   isActive
-                    ? 'text-[#0D9488] font-bold bg-teal-50/70'
-                    : 'text-slate-500 font-medium hover:text-slate-800'
+                    ? 'text-[#0D9488] bg-teal-50/70'
+                    : 'text-slate-400 hover:text-slate-600'
                 }`}
               >
                 {nav.icon}
-                <span className="text-[11px] mt-1">{nav.label}</span>
+                <span className={`text-[10px] mt-1 ${isActive ? 'font-extrabold' : 'font-semibold'}`}>
+                  {nav.label}
+                </span>
               </button>
             );
           })}
         </div>
       </nav>
 
-      {/* MODAL: INTERACTIVE GRAPH KURVA PEMULIHAN SALIVA */}
+      {/* ==================== MODAL GRAFIK KURVA PEMULIHAN pH ==================== */}
       {selectedLogModal && (
-        <div
-          onClick={() => setSelectedLogModal(null)}
-          className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4"
-          >
-            {/* Modal Header */}
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
-                  KURVA PEMULIHAN SALIVA
-                </span>
-                <h3 className="text-base font-extrabold text-[#0F2942] mt-0.5">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                  KURVA PEMULIHAN pH RONGGA MULUT
+                </p>
+                <h3 className="text-lg font-extrabold text-[#0F2942] mt-0.5">
                   {selectedLogModal.kategori} • {selectedLogModal.waktu}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedLogModal(null)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-full hover:bg-slate-100"
+                className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                ✕
               </button>
             </div>
 
-            {/* 3 Highlight Metrics */}
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
-                <p className="text-[10px] text-slate-400 font-bold">pH Terdeteksi</p>
-                <p
-                  className={`text-sm font-extrabold mt-0.5 ${
-                    parseFloat(selectedLogModal.phTerdeteksi) < 5.5
-                      ? 'text-amber-600'
-                      : 'text-teal-700'
-                  }`}
-                >
-                  {selectedLogModal.phTerdeteksi}
-                </p>
-              </div>
-              <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
-                <p className="text-[10px] text-slate-400 font-bold">Durasi Pulih</p>
-                <p className="text-sm font-extrabold text-[#0F2942] mt-0.5">
-                  {selectedLogModal.pulih}
-                </p>
-              </div>
-              <div className="bg-teal-50/80 rounded-xl p-2.5 border border-teal-200/80">
-                <p className="text-[10px] text-teal-700 font-bold">Skor Sesi</p>
-                <p className="text-sm font-extrabold text-teal-700 mt-0.5">
-                  {selectedLogModal.skor}/100
-                </p>
-              </div>
-            </div>
-
-            {/* Interactive SVG Recovery Curve Chart */}
-            <div className="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-3.5 space-y-2">
-              <div className="flex items-center justify-between">
-                <p className="text-[11px] font-bold text-slate-600">
-                  Grafik Dinamika pH (Ketuk Titik)
-                </p>
-                <span className="text-[10px] font-bold text-rose-500">
-                  Batas Kritis pH 5.5
-                </span>
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
+              <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+                <span>Skala pH (3.0 – 7.5)</span>
+                <span className="text-rose-500">Garis Merah: Ambang Kritis pH 5.5</span>
               </div>
 
               <svg viewBox="0 0 300 135" className="w-full h-36 overflow-visible">
-                <defs>
-                  <linearGradient id="recoveryCurveFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0D9488" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#0D9488" stopOpacity="0.02" />
-                  </linearGradient>
-                </defs>
-
-                {/* Horizontal Gridlines (pH 7.0, 5.5, 4.0) */}
-                <line x1="28" y1="20" x2="288" y2="20" stroke="#E2E8F0" strokeWidth="1" />
                 <line
                   x1="28"
-                  y1="57.5"
+                  y1="62"
                   x2="288"
-                  y2="57.5"
+                  y2="62"
                   stroke="#F43F5E"
-                  strokeWidth="1.4"
+                  strokeWidth="1.2"
                   strokeDasharray="4 3"
                 />
-                <line x1="28" y1="95" x2="288" y2="95" stroke="#E2E8F0" strokeWidth="1" />
-
-                <text x="22" y="23" textAnchor="end" fontSize="9.5" fill="#94A3B8" fontWeight="700">7.0</text>
-                <text x="22" y="60.5" textAnchor="end" fontSize="9.5" fill="#F43F5E" fontWeight="700">5.5</text>
-                <text x="22" y="98" textAnchor="end" fontSize="9.5" fill="#94A3B8" fontWeight="700">4.0</text>
+                <text x="22" y="22" textAnchor="end" fontSize="9" fill="#94A3B8">7.0</text>
+                <text x="22" y="65" textAnchor="end" fontSize="9" fill="#F43F5E" fontWeight="700">5.5</text>
+                <text x="22" y="108" textAnchor="end" fontSize="9" fill="#94A3B8">3.5</text>
 
                 {(() => {
-                  const pts = selectedLogModal.kurva.map((item, idx) => {
-                    const x = 40 + idx * 60;
-                    const clampedPh = Math.max(3.2, Math.min(7.2, item.ph));
-                    // Map pH 4.0 -> y=95, pH 7.0 -> y=20 (25px per 1.0 pH)
-                    const y = 95 - (clampedPh - 4.0) * 25;
-                    return { x, y, ...item };
+                  const pts = selectedLogModal.kurva.map((k, idx) => {
+                    const x = 40 + idx * 58;
+                    const y = 110 - ((k.ph - 3.0) / 4.5) * 95;
+                    return { x, y, ...k };
                   });
-
-                  // Smooth cubic bezier path
-                  let smoothPath = `M ${pts[0].x} ${pts[0].y}`;
-                  for (let i = 0; i < pts.length - 1; i++) {
-                    const xc = (pts[i].x + pts[i + 1].x) / 2;
-                    smoothPath += ` C ${xc} ${pts[i].y}, ${xc} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
-                  }
-                  const areaPath = `${smoothPath} L ${pts[pts.length - 1].x} 102 L ${pts[0].x} 102 Z`;
-
+                  const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
                   return (
                     <>
-                      <path d={areaPath} fill="url(#recoveryCurveFill)" />
-                      <path
-                        d={smoothPath}
-                        fill="none"
-                        stroke="#0D9488"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                      />
-
-                      {pts.map((pt, i) => {
-                        const isSelected = i === activeCurvePointIdx;
-                        const isAcidic = pt.ph < 5.5;
-                        const color = isAcidic ? '#D97706' : '#0D9488';
-
+                      <path d={d} fill="none" stroke="#0D9488" strokeWidth="2.8" strokeLinecap="round" />
+                      {pts.map((p, i) => {
+                        const isSel = i === activeCurvePointIdx;
                         return (
                           <g
                             key={i}
                             onClick={() => setActiveCurvePointIdx(i)}
                             className="cursor-pointer"
                           >
-                            <circle cx={pt.x} cy={pt.y} r="14" fill="transparent" />
-                            {isSelected && (
-                              <circle
-                                cx={pt.x}
-                                cy={pt.y}
-                                r="10"
-                                fill={color}
-                                fillOpacity="0.22"
-                              />
-                            )}
+                            <circle cx={p.x} cy={p.y} r="12" fill="transparent" />
                             <circle
-                              cx={pt.x}
-                              cy={pt.y}
-                              r={isSelected ? 6 : 4.5}
-                              fill={color}
+                              cx={p.x}
+                              cy={p.y}
+                              r={isSel ? 6 : 4.5}
+                              fill={p.ph < 5.5 ? '#F59E0B' : '#0D9488'}
                               stroke="#FFFFFF"
                               strokeWidth="2"
                             />
                             <text
-                              x={pt.x}
-                              y={pt.y - 10}
+                              x={p.x}
+                              y={p.y - 9}
                               textAnchor="middle"
                               fontSize="9.5"
-                              fill={isSelected ? '#0F2942' : color}
                               fontWeight="800"
+                              fill="#0F2942"
                             >
-                              {pt.ph}
+                              {p.ph}
                             </text>
                             <text
-                              x={pt.x}
-                              y="122"
+                              x={p.x}
+                              y="128"
                               textAnchor="middle"
-                              fontSize="9.5"
-                              fill={isSelected ? '#0D9488' : '#64748B'}
-                              fontWeight={isSelected ? '800' : '600'}
+                              fontSize="9"
+                              fontWeight={isSel ? '800' : '600'}
+                              fill={isSel ? '#0D9488' : '#64748B'}
                             >
-                              {pt.label}
+                              {p.label}
                             </text>
                           </g>
                         );
@@ -1895,68 +1777,45 @@ export default function App() {
                   );
                 })()}
               </svg>
-
-              {/* Selected Point Explanation Card */}
-              {selectedLogModal.kurva[activeCurvePointIdx] && (
-                <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                  <div>
-                    <p className="text-[11px] font-extrabold text-[#0F2942]">
-                      Fase {selectedLogModal.kurva[activeCurvePointIdx].label} • pH{' '}
-                      {selectedLogModal.kurva[activeCurvePointIdx].ph}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      {selectedLogModal.kurva[activeCurvePointIdx].ket}
-                    </p>
-                  </div>
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
-                      selectedLogModal.kurva[activeCurvePointIdx].ph < 5.5
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-teal-100 text-teal-800'
-                    }`}
-                  >
-                    {selectedLogModal.kurva[activeCurvePointIdx].ph < 5.5 ? 'Asam' : 'Aman'}
-                  </span>
-                </div>
-              )}
             </div>
+
+            {selectedLogModal.kurva[activeCurvePointIdx] && (
+              <div className="bg-teal-50/70 border border-teal-200 rounded-xl p-3">
+                <p className="text-xs font-extrabold text-teal-900">
+                  Titik Waktu: {selectedLogModal.kurva[activeCurvePointIdx].label} (pH{' '}
+                  {selectedLogModal.kurva[activeCurvePointIdx].ph})
+                </p>
+                <p className="text-xs text-teal-800 mt-0.5">
+                  {selectedLogModal.kurva[activeCurvePointIdx].ket}
+                </p>
+              </div>
+            )}
 
             <button
               type="button"
               onClick={() => setSelectedLogModal(null)}
-              className="w-full py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-xs transition-colors"
+              className="w-full py-2.5 bg-[#0F2942] text-white font-bold text-xs rounded-xl"
             >
-              Tutup Ringkasan
+              Tutup Detail Kurva
             </button>
           </div>
         </div>
       )}
 
-      {/* MODAL: TAMBAH ORANG TERDEKAT */}
+      {/* ==================== MODAL TAMBAH ORANG TERDEKAT ==================== */}
       {showAddContactModal && (
-        <div
-          onClick={() => setShowAddContactModal(false)}
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
-        >
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
           <form
-            onClick={(e) => e.stopPropagation()}
             onSubmit={handleAddContact}
-            className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4"
+            className="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-[#0F2942]">
+            <div>
+              <h3 className="text-base font-extrabold text-[#0F2942]">
                 Tambah Orang Terdekat
               </h3>
-              <button
-                type="button"
-                onClick={() => setShowAddContactModal(false)}
-                className="text-slate-400 hover:text-slate-700"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Kontak ini dapat menerima ringkasan laporan kesehatan oralmu.
+              </p>
             </div>
 
             <div className="space-y-3">
@@ -1969,10 +1828,11 @@ export default function App() {
                   required
                   value={newContactName}
                   onChange={(e) => setNewContactName(e.target.value)}
-                  placeholder="Contoh: Siti Aminah"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#0D9488]"
+                  placeholder="Contoh: Dr. Rina / Ibu"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold focus:outline-none focus:border-[#0D9488]"
                 />
               </div>
+
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 mb-1">
                   Hubungan
@@ -1982,8 +1842,8 @@ export default function App() {
                   required
                   value={newContactRelation}
                   onChange={(e) => setNewContactRelation(e.target.value)}
-                  placeholder="Contoh: Ibu / Keluarga / Pasangan"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#0D9488]"
+                  placeholder="Contoh: Keluarga / Dokter Gigi"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold focus:outline-none focus:border-[#0D9488]"
                 />
               </div>
             </div>
@@ -1992,13 +1852,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowAddContactModal(false)}
-                className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2.5 rounded-xl bg-[#0D9488] text-white font-bold text-xs"
+                className="flex-1 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs font-bold"
               >
                 Simpan Kontak
               </button>
@@ -2007,47 +1867,33 @@ export default function App() {
         </div>
       )}
 
-      {/* MODAL KONFIRMASI: HAPUS SEMUA DATA */}
+      {/* ==================== MODAL KONFIRMASI HAPUS DATA ==================== */}
       {showDeleteModal && (
-        <div
-          onClick={() => setShowDeleteModal(false)}
-          className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-center"
-          >
-            <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-            </div>
-
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
             <div className="space-y-1.5">
-              <h3 className="text-base font-extrabold text-[#0F2942]">
-                Yakin ingin menghapus semua data?
+              <h3 className="text-base font-extrabold text-rose-600">
+                Hapus Semua Data Lokal?
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Yakin ingin menghapus semua data? Seluruh riwayat skor pH dan profil akan terhapus permanen dan tidak dapat dikembalikan.
+                Seluruh riwayat sesi pH, kontak keluarga, dan pengaturan profil pada perangkat ini akan dihapus permanen.
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5 pt-1">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDeleteAll}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors"
+                className="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold"
               >
-                Ya, Hapus Data
+                Ya, Hapus Semua
               </button>
             </div>
           </div>
